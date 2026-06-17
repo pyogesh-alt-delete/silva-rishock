@@ -1,0 +1,39 @@
+:root {
+  /* palette */
+  --cream: #f1ebdd;
+  --cream-soft: #f6f1e6;
+  --ink: #241c14;
+  --bar: #20180f;
+  --ink-bar: #20180f;
+  --terra: #c2402a;
+  --terra-deep: #a8331f;
+  --terracotta: #c2402a;
+  --terracotta-deep: #a8331f;
+  --muted: #9a9082;
+
+  /* sun gradient stops */
+  --sun-core: #ffe0a6;
+  --sun-mid: #f1933d;
+  --sun-edge: #e37c2c;
+  --sun-0: #ffe0a6;
+  --sun-1: #f9b65f;
+  --sun-2: #f1933d;
+  --sun-3: #e37c2c;
+
+  /* type */
+  --display: 'Playfair Display', Georgia, serif;
+  --mono: 'Space Mono', 'Courier New', monospace;
+  --body: 'Inter', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; height: 100%; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
