@@ -1,56 +1,59 @@
-# Silva Rishock — Coming Soon
+# SilvaPortfolio
 
-An animated "coming soon" landing page built with **Angular 18** (standalone
-components). A warm cream stage, a sun that rises from the bottom of the screen
-to its resting place behind the wordmark, a high-contrast serif headline
-(italic "Silva" in ink, "Rishock" in terracotta), a scrolling marquee bar, an
-email capture, and a footer.
+This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.16.
 
-## Run it
+## Development server
+
+To start a local development server, run:
 
 ```bash
-npm install
-npm start
+ng serve
 ```
 
-Then open http://localhost:4200 (it opens automatically).
+Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
-## Build for production
+## Code scaffolding
+
+Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
 
 ```bash
-npm run build
+ng generate component component-name
 ```
 
-Output is written to `dist/silva-rishock`.
+For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
 
-## What's animated
-
-- **Rising sun** — a large radial-gradient circle eases up from below the
-  viewport into the middle on load, then gently floats.
-- **Marquee** — the top bar scrolls continuously.
-- **Entrance reveal** — the eyebrow, headline, copy, form, and footer fade and
-  rise in a staggered sequence.
-- **Micro-interactions** — pulsing status dot, button hover, focus rings.
-- Honors `prefers-reduced-motion`.
-
-## Structure
-
-```
-src/
-  index.html              # fonts + root
-  main.ts                 # bootstrap
-  styles.css              # tokens + globals
-  app/
-    app.component.ts       # email capture logic + marquee data
-    app.component.html     # markup
-    app.component.css      # layout + animations
+```bash
+ng generate --help
 ```
 
-## Notes
+## Building
 
-- The theme-switcher menu (Aurora / Editorial / Grid) and the close button from
-  the reference were intentionally left out.
-- Fonts (Playfair Display, JetBrains Mono, Inter) load from Google Fonts via a
-  link in `index.html`.
-- The "Notify me" form validates the email and shows a confirmation state; wire
-  the `notify()` method in `app.component.ts` to your backend to persist signups.
+To build the project run:
+
+```bash
+ng build
+```
+
+This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+
+## Running unit tests
+
+To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+
+```bash
+ng test
+```
+
+## Running end-to-end tests
+
+For end-to-end (e2e) testing, run:
+
+```bash
+ng e2e
+```
+
+Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+
+## Additional Resources
+
+For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
