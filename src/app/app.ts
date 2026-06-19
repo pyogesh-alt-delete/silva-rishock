@@ -73,6 +73,7 @@ export class App implements OnInit, OnDestroy {
   qrTotal = 0;
 
   private _p = 0;
+  private _reelScrollTimeout: any;
   private _last = 0;
   private _raf = 0;
   private _loadRaf = 0;
@@ -425,12 +426,62 @@ export class App implements OnInit, OnDestroy {
     const scEl = this.scrollerEl?.nativeElement;
     if (!scEl) return;
     this._onReelScroll = () => {
-      const idx = Math.max(0, Math.min(4, Math.round(scEl.scrollTop / scEl.clientHeight)));
-      if (idx !== this.activeReel) {
-        this.zone.run(() => { this.activeReel = idx; });
-      }
+      // Calculate which reel is visible (snapped at each slide height)
+      const activeIdx = Math.max(0, Math.min(this.reelData.length - 1, Math.round(scEl.scrollTop / scEl.clientHeight)));
+
+      // Play/pause videos immediately (no debounce needed)
+      const videos = scEl.querySelectorAll<HTMLVideoElement>('video');
+      videos.forEach((video, i) => {
+        if (i === activeIdx) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+
+      // Debounce activeReel update - only change when scrolling settles
+      clearTimeout(this._reelScrollTimeout);
+      this._reelScrollTimeout = setTimeout(() => {
+        this.zone.run(() => {
+          this.activeReel = activeIdx;
+        });
+      }, 150); // Wait 150ms after scroll ends
     };
     scEl.addEventListener('scroll', this._onReelScroll, { passive: true });
+
+    // Add click-to-pause/play to each video
+    const initVideoClickHandlers = () => {
+      const videos = scEl.querySelectorAll<HTMLVideoElement>('video');
+      videos.forEach(video => {
+        const slide = video.closest('.reel-slide') as HTMLElement;
+        if (slide && !slide.dataset['clickHandlerAdded']) {
+          slide.addEventListener('click', (e) => {
+            if ((e.target as HTMLElement).closest('.reel-actions') || (e.target as HTMLElement).closest('.reel-caption')) {
+              return; // Don't pause if clicking actions/caption
+            }
+            e.stopPropagation();
+            if (video.paused) {
+              video.play();
+            } else {
+              video.pause();
+            }
+          });
+          slide.dataset['clickHandlerAdded'] = 'true';
+        }
+      });
+    };
+
+    // Initial setup and whenever videos load
+    initVideoClickHandlers();
+    const observer = new MutationObserver(() => initVideoClickHandlers());
+    observer.observe(scEl, { childList: true });
+    this._mag.push([observer as any, () => {}, () => {}]); // Store for cleanup
+
+    // Play first video on init
+    setTimeout(() => {
+      const firstVideo = scEl.querySelector<HTMLVideoElement>('video');
+      if (firstVideo) firstVideo.play().catch(() => {});
+    }, 100);
   }
 
   toggleTheme() {

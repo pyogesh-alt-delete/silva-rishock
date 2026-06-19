@@ -6,15 +6,11 @@
       <span class="loader-hud-left">
         <span class="loader-dot"></span>Scanning portfolio
       </span>
-      <span>silva.rishock /qr</span>
+      <span>silva-rishock.aep</span>
     </div>
 
     <div class="loader-center">
       <div #loadQrEl class="qr-wrap">
-        <span class="qr-corner qr-corner--tl"></span>
-        <span class="qr-corner qr-corner--tr"></span>
-        <span class="qr-corner qr-corner--bl"></span>
-        <span class="qr-corner qr-corner--br"></span>
         @for (cell of qrCells; track cell.left + cell.top) {
           <span
             class="qr-cell"
@@ -97,12 +93,16 @@
       </p>
 
       <div data-letter-in class="hero-ctas" style="animation:riseUp .8s cubic-bezier(.16,1,.3,1) both .95s">
-        <a data-magnetic href="#designs" class="btn-primary">View Work →</a>
+        <a href="#designs" class="btn-primary">View Work</a>
         <button data-magnetic class="btn-ghost">
           <span class="btn-play-icon">
             <svg width="10" height="11" viewBox="0 0 10 11" fill="#fff"><path d="M0 0l10 5.5L0 11z"/></svg>
           </span>Watch Showreel
         </button>
+      </div>
+
+      <div class="portrait-mobile">
+        <img src="uploads/profile.jpeg" alt="Silva portrait" class="portrait-mobile-img" />
       </div>
     </div>
 
@@ -118,8 +118,7 @@
         <div class="portrait-corner portrait-corner--bl"></div>
         <div class="portrait-corner portrait-corner--br"></div>
         <div class="portrait-placeholder">
-          <span class="portrait-plus">+</span>
-          <span class="portrait-placeholder-txt">Drop Silva's portrait</span>
+          <img src="uploads/profile.jpeg" alt="Silva portrait" class="portrait-img" />
         </div>
         <div class="portrait-bottom">
           <span>LAYER 01</span>
@@ -230,20 +229,19 @@
       </div>
 
       <div class="reels-right">
-        <div class="reel-dots">
-          @for (reel of reelData; track reel.id; let i = $index) {
-            <span class="reel-dot"
-              [style.height]="i === activeReel ? '22px' : '8px'"
-              [style.background]="i === activeReel ? 'var(--accent)' : 'var(--muted)'"></span>
-          }
-        </div>
 
         <div class="phone-frame">
           <div class="phone-notch"></div>
           <div #scrollerEl class="phone-screen sr-scroll">
             @for (reel of reelData; track reel.id; let i = $index) {
               <div class="reel-slide" (click)="doubleTap(i, $event)">
-                <video class="reel-video" [src]="reel.cover" autoplay muted loop playsinline></video>
+                <video class="reel-video" [src]="reel.cover" muted loop playsinline preload="metadata"></video>
+                <div class="reel-pause-overlay"></div>
+                <div class="reel-mobile-controls">
+                  <button class="reel-play-btn" *ngIf="i === activeReel" (click)="$event.stopPropagation()" [attr.aria-label]="'Play/Pause video'">
+                    <span class="play-icon">▶</span>
+                  </button>
+                </div>
                 <div class="reel-grad-top"></div>
                 <div class="reel-grad-bot"></div>
 
