@@ -31,7 +31,7 @@ interface ExperienceItem {
   current: boolean;
   role: string;
   company: string;
-  desc: string;
+  desc: string[];
 }
 
 interface Track {
@@ -67,6 +67,7 @@ export class App implements OnInit, OnDestroy {
   isPlaying = true;
   activeReel = 0;
   galleryFilter = 'All';
+  toolFilter = 'All';
   nowPlaying: number | null = null;
   liked: boolean[] = [false, false, false, false, false];
   qrCells: { row: number; left: string; top: string; size: string }[] = [];
@@ -86,6 +87,7 @@ export class App implements OnInit, OnDestroy {
   private _introEls: Array<[HTMLElement, string]> = [];
   private _qrN = 25;
   private _revRow = -1;
+  private _audio?: HTMLAudioElement;
 
   readonly reelData: Reel[] = [
     { id: 'reel-1', cover: 'uploads/Post 1.mp4', caption: 'Kinetic title sequence — built in After Effects', music: 'Original Audio', baseLikes: 12400, comments: '318' },
@@ -118,47 +120,80 @@ export class App implements OnInit, OnDestroy {
 
   readonly experience: ExperienceItem[] = [
     {
-      period: '2024 — Present',
+      period: 'Mar 2026 — Present',
       current: true,
-      role: 'Graphic & Motion Designer',
+      role: 'Video Editor - Motion Graphic Designer',
+      company: 'Social Beat',
+      desc: [
+        'Video Editing',
+        'Motion Graphics',
+        'AI-Powered Image Editing',
+      ],
+    },
+    {
+      period: 'Nov 2025 - Feb 2026',
+      current: false,
+      role: 'Graphic Designer & Video Editor',
+      company: 'Vidocto',
+      desc: [
+        'Graphic Design',
+        'Video Editing',
+        'Motion Graphics',
+        'User Interface Design',
+        'Adobe Creative Suite',
+      ],
+    },
+    {
+      period: 'Oct 2024 - Nov 2025',
+      current: false,
+      role: 'Graphic Designer',
       company: 'Srishti Digilife',
-      desc: "Leading social campaigns, festive creatives, motion reels and brand collateral for the world's top camera and cinema brands — Cooke, Canon, Angelbird, Gitzo and more.",
+      desc: [
+        'User Experience',
+        'Adobe Photoshop',
+        'Adobe Illustrator',
+        'Adobe InDesign',
+        'Adobe Creative Suite',
+      ],
     },
     {
-      period: '2022 — 2024',
+      period: 'Feb 2023 - Sep 2024',
       current: false,
-      role: 'Visual & Video Designer',
-      company: 'Freelance / Studio',
-      desc: 'Built brand identities, event posters, merch systems and short-form video edits for clients across mobility, F&B and entertainment.',
-    },
-    {
-      period: '2021 — 2022',
-      current: false,
-      role: 'Junior Designer',
-      company: 'Creative Studio',
-      desc: 'Cut my teeth on layout, typography and the full Adobe suite — shipping daily social content and learning motion from the ground up.',
+      role: 'Social Media Designer',
+      company: 'EssEmm Corporation',
+      desc: [
+        'Adobe Photoshop',
+        'Adobe Illustrator',
+        'Adobe After Effects',
+        'Social Media Graphic Design',
+        'Video Editing',
+        'Adobe Premiere Pro',
+        'Graphic Design',
+        'Motion Graphics',
+      ],
     },
   ];
 
   readonly tracks: Track[] = [
-    { title: 'Unfinished Melody', album: 'Unfinished Melodies', dur: '3:24' },
-    { title: 'Midnight Frames', album: 'Unfinished Melodies', dur: '2:58' },
-    { title: 'Slow Render', album: 'Late Nights EP', dur: '4:11' },
-    { title: 'Golden Hour', album: 'Late Nights EP', dur: '3:46' },
-    { title: 'Last Cut', album: 'Singles', dur: '3:02' },
+    { title: 'Nee En Replay', album: 'Unfinished Melodies', dur: '3:24' },
   ];
 
   readonly galleryChips = ['All', 'Campaigns', 'Branding', 'Festive', 'Comics'];
+  readonly toolChips = ['All', 'Videos', 'Graphic & UI Design', 'Audio & Music', 'AI Prompting', 'Video AI', 'Photos'];
 
   readonly tools = [
-    { abbr: 'Ps', name: 'Photoshop', sub: 'Photo & Retouch', color: '#31a8ff', bg: '#001e36', delay: '0s' },
-    { abbr: 'Ai', name: 'Illustrator', sub: 'Vector & Logos', color: '#ff9a00', bg: '#2e1500', delay: '.4s' },
-    { abbr: 'Ae', name: 'After Effects', sub: 'Motion Graphics', color: '#9999ff', bg: '#00005b', delay: '.8s' },
-    { abbr: 'Pr', name: 'Premiere Pro', sub: 'Video Editing', color: '#ea77ff', bg: '#2a0a36', delay: '1.2s' },
-    { abbr: 'DR', name: 'DaVinci Resolve', sub: 'Color Grading', color: '#6c9eff', bg: '#0e1430', delay: '1.6s' },
-    { abbr: 'Lr', name: 'Lightroom', sub: 'Photo Editing', color: '#00c8ff', bg: '#001e36', delay: '2s' },
-    { abbr: 'Fi', name: 'Figma', sub: 'UI & Layout', color: '#a259ff', bg: '#1b1b1f', delay: '2.4s' },
-    { abbr: 'Au', name: 'Audition', sub: 'Audio Post', color: '#00e4bb', bg: '#00313c', delay: '2.8s' },
+    { abbr: 'Pr', name: 'Premiere Pro', sub: 'Videos', color: '#ff5c9e', bg: '#1d0a2d', delay: '0s' },
+    { abbr: 'DR', name: 'DaVinci Resolve', sub: 'Videos', color: '#6c9eff', bg: '#07101d', delay: '.2s' },
+    { abbr: 'Ae', name: 'After Effects', sub: 'Videos', color: '#9277ff', bg: '#100a2f', delay: '.4s' },
+    { abbr: 'Ps', name: 'Photoshop', sub: 'Graphic & UI Design', color: '#31a8ff', bg: '#061e34', delay: '.6s' },
+    { abbr: 'Ai', name: 'Illustrator', sub: 'Graphic & UI Design', color: '#ff9a00', bg: '#2f1500', delay: '.8s' },
+    { abbr: 'Ca', name: 'Canva', sub: 'Graphic & UI Design', color: '#05c7a0', bg: '#05221b', delay: '1s' },
+    { abbr: 'Fi', name: 'Figma', sub: 'Graphic & UI Design', color: '#a259ff', bg: '#120f1e', delay: '1.2s' },
+    { abbr: 'FL', name: 'FL Studio', sub: 'Audio & Music', color: '#ff9f1c', bg: '#231500', delay: '1.4s' },
+    { abbr: 'Cl', name: 'Claude', sub: 'AI Prompting', color: '#ffcd00', bg: '#312900', delay: '1.6s' },
+    { abbr: 'Kl', name: 'Kling', sub: 'Video AI', color: '#ff6b8a', bg: '#2d0b13', delay: '1.8s' },
+    { abbr: 'Hg', name: 'Higgsfield', sub: 'Video AI', color: '#4a90e2', bg: '#0f1c36', delay: '2s' },
+    { abbr: 'NB', name: 'Nano Banana', sub: 'Photos', color: '#ffd34e', bg: '#2c2205', delay: '2.2s' },
   ];
 
   get filteredGallery(): GalleryItem[] {
@@ -174,6 +209,11 @@ export class App implements OnInit, OnDestroy {
     return String(this.reelData.length).padStart(2, '0');
   }
 
+  get filteredTools() {
+    if (this.toolFilter === 'All') return this.tools;
+    return this.tools.filter(tool => tool.sub === this.toolFilter);
+  }
+
   get galleryCount(): string {
     return String(this.filteredGallery.length).padStart(2, '0');
   }
@@ -187,6 +227,8 @@ export class App implements OnInit, OnDestroy {
   ngOnInit() {
     this.qrCells = this._buildQrCells();
     this.qrTotal = this.qrCells.length;
+    this._audio = new Audio('uploads/replay.wav');
+    this._audio.loop = true;
   }
 
   private initAfterRender() {
@@ -520,11 +562,27 @@ export class App implements OnInit, OnDestroy {
   }
 
   toggleTrack(i: number) {
-    this.nowPlaying = this.nowPlaying === i ? null : i;
+    if (this.nowPlaying === i) {
+      this._audio?.pause();
+      this.nowPlaying = null;
+      return;
+    }
+
+    this.nowPlaying = i;
+    if (this._audio) {
+      this._audio.currentTime = 0;
+      this._audio.play().catch(() => {
+        // Ignore play failures until user interacts.
+      });
+    }
   }
 
   setFilter(chip: string) {
     this.galleryFilter = chip;
+  }
+
+  setToolFilter(chip: string) {
+    this.toolFilter = chip;
   }
 
   scrollReel(dir: number) {

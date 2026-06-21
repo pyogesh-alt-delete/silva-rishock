@@ -74,9 +74,13 @@
   <main class="hero">
     <div class="hero-left">
       <div class="hero-eyebrow">
-        <span class="accent">✱</span> Portfolio — Vol.01
-        <span class="eyebrow-line"></span>
-        Graphic · Motion
+        <span class="accent">✱</span>
+        <div class="hero-roles">
+          <span class="hero-role">Social Media Designer</span>
+          <span class="hero-role">Graphic Designer</span>
+          <span class="hero-role">Video Editor</span>
+          <span class="hero-role">Motion Graphics Designer</span>
+        </div>
       </div>
 
       <h1 #nameEl class="hero-name">
@@ -89,16 +93,17 @@
       </h1>
 
       <p data-letter-in class="hero-bio" style="animation:riseUp .8s cubic-bezier(.16,1,.3,1) both .8s">
-        A creative professional crafting captivating visuals that tell your story — from eye-catching illustrations and dynamic event posters to web banners, social posts, and <strong>motion graphics</strong>.
+       Multimedia Designer with 3+ years of experience delivering high-volume digital creatives and motion content that
+improved engagement and brand visibility. Currently specializing in UI/UX design, applying visual storytelling expertise
+to create user-centered, conversion-focused interfaces using Figma and interactive prototyping.
       </p>
 
       <div data-letter-in class="hero-ctas" style="animation:riseUp .8s cubic-bezier(.16,1,.3,1) both .95s">
-        <a href="#designs" class="btn-primary">View Work</a>
-        <button data-magnetic class="btn-ghost">
+        <a href="#designs" data-magnetic class="btn-ghost" style="text-decoration: none;">
           <span class="btn-play-icon">
             <svg width="10" height="11" viewBox="0 0 10 11" fill="#fff"><path d="M0 0l10 5.5L0 11z"/></svg>
-          </span>Watch Showreel
-        </button>
+          </span>View Work
+        </a>
       </div>
 
       <div class="portrait-mobile">
@@ -209,9 +214,7 @@
     <div class="reels-inner">
       <div class="reels-left">
         <div class="section-eyebrow">
-          <span class="accent">✱</span> Selected Reels
-          <span class="eyebrow-line"></span>
-          &#64;silva.rishock
+          <span class="accent">✱</span> Reel Spotlight
         </div>
         <h2 class="section-heading">Reels that<br><span class="accent">move.</span></h2>
         <p class="section-sub">Motion, posters, campaigns — the work, the way it's meant to be seen. Scroll the feed, double-tap what you love.</p>
@@ -225,6 +228,12 @@
         </div>
         <div class="reel-hint">
           <span class="pulse-arrows">↑↓</span> Scroll inside the phone
+        </div>
+        <div class="reel-hint reel-hint--tap">
+          <span class="pulse-play">▶</span> Tap to play
+        </div>
+        <div class="reel-hint reel-hint--tap">
+          <span class="pulse-play">▶</span> Tap to play
         </div>
       </div>
 
@@ -297,8 +306,6 @@
         <div>
           <div class="section-eyebrow">
             <span class="accent">✱</span> Selected Designs
-            <span class="eyebrow-line"></span>
-            {{ galleryCount }} works
           </div>
           <h2 class="section-heading">The <span class="accent">Work.</span></h2>
         </div>
@@ -345,8 +352,13 @@
         </div>
         <h2 class="section-heading center">Tools I <span class="accent">command.</span></h2>
       </div>
+      <div class="gallery-chips tools-chips">
+        @for (chip of toolChips; track chip) {
+          <button class="chip" [class.chip--active]="toolFilter === chip" (click)="setToolFilter(chip)">{{ chip }}</button>
+        }
+      </div>
       <div class="tools-grid">
-        @for (tool of tools; track tool.name) {
+        @for (tool of filteredTools; track tool.name) {
           <div data-reveal [attr.data-delay]="tool.delay" class="tool-item">
             <div class="tool-icon" [style.border-color]="tool.color" [style.background]="tool.bg" [style.animation-delay]="tool.delay">
               <span class="tool-abbr" [style.color]="tool.color">{{ tool.abbr }}</span>
@@ -365,7 +377,7 @@
       <div data-reveal class="exp-header">
         <div class="section-eyebrow">
           <span class="accent">✱</span> Career Timeline
-          <span class="eyebrow-line"></span>
+
         </div>
         <h2 class="section-heading">Experience <span class="accent">&amp; path.</span></h2>
       </div>
@@ -383,7 +395,11 @@
               </div>
               <h3 class="exp-role">{{ job.role }}</h3>
               <div class="exp-company">{{ job.company }}</div>
-              <p class="exp-desc">{{ job.desc }}</p>
+              <div class="exp-desc">
+                @for (tag of job.desc; track tag) {
+                  <span class="exp-tag">{{ tag }}</span>
+                }
+              </div>
             </div>
           </div>
         }
@@ -398,12 +414,12 @@
         <div>
           <div class="section-eyebrow">
             <span style="color:#1db954">♪</span> Off The Clock
-            <span class="eyebrow-line"></span>
+
           </div>
           <h2 class="section-heading">The <span class="accent">sound.</span></h2>
           <p class="section-sub">When the timeline stops scrubbing, it starts playing. Original tracks from the <strong>Unfinished Melodies</strong> project.</p>
         </div>
-        <a href="https://open.spotify.com" target="_blank" rel="noreferrer" data-magnetic class="btn-spotify">
+        <a href="https://open.spotify.com/track/3BkRrmo3SvU5eEHP9fO4zv?si=293dc94359af427d" target="_blank" rel="noreferrer" data-magnetic class="btn-spotify">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.5 17.3c-.22.36-.68.47-1.03.25-2.82-1.72-6.36-2.11-10.54-1.16-.4.1-.8-.16-.9-.57-.1-.4.16-.8.57-.9 4.56-1.04 8.48-.59 11.64 1.34.36.22.47.68.26 1.04zm1.47-3.27c-.27.44-.85.58-1.3.31-3.23-1.98-8.15-2.56-11.97-1.4-.5.15-1.03-.13-1.18-.63-.15-.5.13-1.03.63-1.18 4.36-1.32 9.78-.68 13.5 1.6.44.27.58.85.32 1.3zm.13-3.4C15.36 8.3 8.7 8.08 4.85 9.25c-.6.18-1.23-.16-1.4-.76-.18-.6.16-1.23.76-1.4 4.42-1.34 11.77-1.08 16.4 1.66.54.32.72 1.02.4 1.56-.32.54-1.02.72-1.56.4z"/></svg>
           Play on Spotify
         </a>
@@ -443,17 +459,15 @@
         </div>
         <h2 class="contact-heading">Let's create<br>something <span class="accent">loud.</span></h2>
         <div class="contact-btns">
-          <a data-magnetic href="mailto:hello@silvarishock.com" class="btn-email">hello&#64;silvarishock.com</a>
-          <a data-magnetic href="#" class="btn-cv">Download CV ↓</a>
+          <a data-magnetic href="mailto:silvarishock1804@gmail.com" class="btn-email">hello&#64;silvarishock.com</a>
+          <a data-magnetic href="uploads/resume.pdf" target="_blank" rel="noreferrer" class="btn-cv">Download CV ↓</a>
         </div>
       </div>
       <footer class="footer">
         <span>© 2026 Silva Rishock</span>
         <div class="footer-links">
-          <a data-magnetic href="#">Instagram</a>
-          <a data-magnetic href="#">Behance</a>
-          <a data-magnetic href="#">LinkedIn</a>
-          <a data-magnetic href="#">YouTube</a>
+          <a data-magnetic href="https://www.instagram.com/musical_silva/" target="_blank">Instagram</a>
+          <a data-magnetic href="https://www.linkedin.com/in/silva-rishock-9697691a0/" target="_blank">LinkedIn</a>
         </div>
         <span>Chennai, India · IST</span>
       </footer>
