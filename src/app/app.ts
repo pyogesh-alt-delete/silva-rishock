@@ -69,8 +69,8 @@ export class App implements OnInit, OnDestroy {
   galleryFilter = 'All';
   toolFilter = 'All';
   nowPlaying: number | null = null;
-  liked: boolean[] = new Array(8).fill(false);
-  reelPlaying: boolean[] = new Array(8).fill(false);
+  liked: boolean[] = new Array(12).fill(false);
+  reelPlaying: boolean[] = new Array(12).fill(false);
   qrCells: { row: number; left: string; top: string; size: string }[] = [];
   qrTotal = 0;
 
@@ -99,6 +99,10 @@ export class App implements OnInit, OnDestroy {
     { id: 'reel-6', cover: 'uploads/six.mp4', caption: 'Asta Ad', music: 'Original Audio', baseLikes: 52190, comments: '1673' },
     { id: 'reel-7', cover: 'uploads/seven.mp4', caption: 'Ibaco Ad', music: 'Original Audio', baseLikes: 4920, comments: '136' },
     { id: 'reel-8', cover: 'uploads/eight.mp4', caption: 'GRT Gemstones Ad', music: 'Original Audio', baseLikes: 18760, comments: '624' },
+    { id: 'reel-9', cover: 'uploads/nine.mp4', caption: 'XTrac Ad', music: 'Original Audio', baseLikes: 12760, comments: '987' },
+    { id: 'reel-10', cover: 'uploads/ten.mp4', caption: 'Bajaj SIP Ad', music: 'Original Audio', baseLikes: 1760, comments: '32' },
+    { id: 'reel-11', cover: 'uploads/eleven.mp4', caption: 'Unfinished Melodies Band Promo', music: 'Original Audio', baseLikes: 320, comments: '256' },
+    { id: 'reel-12', cover: 'uploads/twelve.mp4', caption: 'GRT Jewellers Ad', music: 'Original Audio', baseLikes: 100760, comments: '2390' },
   ];
 
   readonly galleryItems: GalleryItem[] = [
