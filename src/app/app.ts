@@ -69,7 +69,8 @@ export class App implements OnInit, OnDestroy {
   galleryFilter = 'All';
   toolFilter = 'All';
   nowPlaying: number | null = null;
-  liked: boolean[] = [false, false, false, false, false];
+  liked: boolean[] = new Array(8).fill(false);
+  reelPlaying: boolean[] = new Array(8).fill(false);
   qrCells: { row: number; left: string; top: string; size: string }[] = [];
   qrTotal = 0;
 
@@ -90,11 +91,14 @@ export class App implements OnInit, OnDestroy {
   private _audio?: HTMLAudioElement;
 
   readonly reelData: Reel[] = [
-    { id: 'reel-1', cover: 'uploads/Post 1.mp4', caption: 'Kinetic title sequence — built in After Effects', music: 'Original Audio', baseLikes: 12400, comments: '318' },
-    { id: 'reel-2', cover: 'uploads/Bajaj Text typing 29-05.mp4', caption: 'Neon festival poster, brought to life', music: 'Original Audio', baseLikes: 8900, comments: '142' },
-    { id: 'reel-3', cover: 'uploads/Built tough, built smart - here\'s why Tethertools is every creator\'s go-to.Stop wrestling your c.mp4', caption: '30-day brand reel series for a coffee label', music: 'Original Audio', baseLikes: 24100, comments: '511' },
-    { id: 'reel-4', cover: 'uploads/Bajaj Text typing 29-05.mp4', caption: 'Liquid morph logo reveal', music: 'Original Audio', baseLikes: 6200, comments: '98' },
-    { id: 'reel-5', cover: 'uploads/Post 1.mp4', caption: 'A year of motion — the full 2026 showreel', music: 'Original Audio', baseLikes: 41700, comments: '1240' },
+    { id: 'reel-1', cover: 'uploads/one.mp4', caption: "Valentine's day prototype", music: 'Original Audio', baseLikes: 7843, comments: '214' },
+    { id: 'reel-2', cover: 'uploads/two.mp4', caption: 'Tether tools cable ad', music: 'Original Audio', baseLikes: 15320, comments: '489' },
+    { id: 'reel-3', cover: 'uploads/three.mp4', caption: 'Kohler shower Ad', music: 'Original Audio', baseLikes: 3671, comments: '77' },
+    { id: 'reel-4', cover: 'uploads/four.mp4', caption: 'Jaguar Automation Systems', music: 'Original Audio', baseLikes: 29450, comments: '832' },
+    { id: 'reel-5', cover: 'uploads/five.mp4', caption: 'GRT Jewellers Ad', music: 'Original Audio', baseLikes: 11280, comments: '305' },
+    { id: 'reel-6', cover: 'uploads/six.mp4', caption: 'Asta Ad', music: 'Original Audio', baseLikes: 52190, comments: '1673' },
+    { id: 'reel-7', cover: 'uploads/seven.mp4', caption: 'Ibaco Ad', music: 'Original Audio', baseLikes: 4920, comments: '136' },
+    { id: 'reel-8', cover: 'uploads/eight.mp4', caption: 'GRT Gemstones Ad', music: 'Original Audio', baseLikes: 18760, comments: '624' },
   ];
 
   readonly galleryItems: GalleryItem[] = [
@@ -468,62 +472,60 @@ export class App implements OnInit, OnDestroy {
     const scEl = this.scrollerEl?.nativeElement;
     if (!scEl) return;
     this._onReelScroll = () => {
-      // Calculate which reel is visible (snapped at each slide height)
       const activeIdx = Math.max(0, Math.min(this.reelData.length - 1, Math.round(scEl.scrollTop / scEl.clientHeight)));
 
-      // Play/pause videos immediately (no debounce needed)
+      // Pause any playing video that's scrolled away
       const videos = scEl.querySelectorAll<HTMLVideoElement>('video');
       videos.forEach((video, i) => {
-        if (i === activeIdx) {
-          video.play().catch(() => {});
-        } else {
+        if (i !== activeIdx && !video.paused) {
           video.pause();
+          this.zone.run(() => {
+            this.reelPlaying[i] = false;
+            this.reelPlaying = [...this.reelPlaying];
+          });
         }
       });
 
-      // Debounce activeReel update - only change when scrolling settles
       clearTimeout(this._reelScrollTimeout);
       this._reelScrollTimeout = setTimeout(() => {
-        this.zone.run(() => {
-          this.activeReel = activeIdx;
-        });
-      }, 150); // Wait 150ms after scroll ends
+        this.zone.run(() => { this.activeReel = activeIdx; });
+      }, 150);
     };
     scEl.addEventListener('scroll', this._onReelScroll, { passive: true });
+    // No autoplay on init — user must tap to play
+  }
 
-    // Add click-to-pause/play to each video
-    const initVideoClickHandlers = () => {
-      const videos = scEl.querySelectorAll<HTMLVideoElement>('video');
-      videos.forEach(video => {
-        const slide = video.closest('.reel-slide') as HTMLElement;
-        if (slide && !slide.dataset['clickHandlerAdded']) {
-          slide.addEventListener('click', (e) => {
-            if ((e.target as HTMLElement).closest('.reel-actions') || (e.target as HTMLElement).closest('.reel-caption')) {
-              return; // Don't pause if clicking actions/caption
-            }
-            e.stopPropagation();
-            if (video.paused) {
-              video.play();
-            } else {
-              video.pause();
-            }
-          });
-          slide.dataset['clickHandlerAdded'] = 'true';
-        }
-      });
-    };
+  goToReel(i: number) {
+    const scEl = this.scrollerEl?.nativeElement;
+    if (!scEl) return;
+    scEl.scrollTo({ top: i * scEl.clientHeight, behavior: 'smooth' });
+  }
 
-    // Initial setup and whenever videos load
-    initVideoClickHandlers();
-    const observer = new MutationObserver(() => initVideoClickHandlers());
-    observer.observe(scEl, { childList: true });
-    this._mag.push([observer as any, () => {}, () => {}]); // Store for cleanup
+  startReel(i: number) {
+    const scEl = this.scrollerEl?.nativeElement;
+    if (!scEl) return;
+    const video = scEl.querySelectorAll<HTMLVideoElement>('video')[i];
+    if (!video) return;
+    video.play().catch(() => {});
+    this.reelPlaying = this.reelPlaying.map((v, idx) => idx === i ? true : v);
+  }
 
-    // Play first video on init
-    setTimeout(() => {
-      const firstVideo = scEl.querySelector<HTMLVideoElement>('video');
-      if (firstVideo) firstVideo.play().catch(() => {});
-    }, 100);
+  pauseReel(i: number) {
+    const scEl = this.scrollerEl?.nativeElement;
+    if (!scEl) return;
+    const video = scEl.querySelectorAll<HTMLVideoElement>('video')[i];
+    if (!video) return;
+    video.pause();
+    this.reelPlaying = this.reelPlaying.map((v, idx) => idx === i ? false : v);
+  }
+
+  onSlideClick(i: number, e: MouseEvent) {
+    if ((e.target as HTMLElement).closest('.reel-actions') || (e.target as HTMLElement).closest('.reel-caption') || (e.target as HTMLElement).closest('.reel-play-overlay')) {
+      this.doubleTap(i, e);
+      return;
+    }
+    this.doubleTap(i, e);
+    if (this.reelPlaying[i]) this.pauseReel(i);
   }
 
   toggleTheme() {

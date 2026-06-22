@@ -50,7 +50,7 @@
     <div class="nav-left">
       <div class="logo">SILVA<span class="logo-r">®</span></div>
       <div class="avail-pill">
-        <span class="avail-dot"></span>Available for work — 2026
+        <span class="avail-dot"></span>Available for work
       </div>
     </div>
     <div class="nav-links">
@@ -212,45 +212,45 @@ to create user-centered, conversion-focused interfaces using Figma and interacti
   <!-- ===== REELS SECTION ===== -->
   <section id="work" class="section-reels">
     <div class="reels-inner">
+
+      <!-- LEFT PANEL -->
       <div class="reels-left">
         <div class="section-eyebrow">
           <span class="accent">✱</span> Reel Spotlight
         </div>
-        <h2 class="section-heading">Reels that<br><span class="accent">move.</span></h2>
-        <p class="section-sub">Motion, posters, campaigns — the work, the way it's meant to be seen. Scroll the feed, double-tap what you love.</p>
+        <h2 class="section-heading">Motion<br>that <span class="accent">speaks.</span></h2>
 
-        <div class="reels-counter">
-          <div class="reel-nums">
-            <span class="reel-big">{{ activeLabel }}</span>
-            <span class="reel-of">/ {{ reelTotal }}</span>
+        <!-- CTAs -->
+        <div class="reel-cta-row">
+          <a data-magnetic href="https://www.instagram.com/musical_silva/" target="_blank" class="btn-follow">+ Follow</a>
+          <div class="reel-scroll-hint">
+            <span class="pulse-arrows">↑↓</span> Scroll the feed
           </div>
-          <a data-magnetic href="#" class="btn-follow">+ Follow</a>
-        </div>
-        <div class="reel-hint">
-          <span class="pulse-arrows">↑↓</span> Scroll inside the phone
-        </div>
-        <div class="reel-hint reel-hint--tap">
-          <span class="pulse-play">▶</span> Tap to play
-        </div>
-        <div class="reel-hint reel-hint--tap">
-          <span class="pulse-play">▶</span> Tap to play
         </div>
       </div>
 
+      <!-- RIGHT: PHONE -->
       <div class="reels-right">
-
         <div class="phone-frame">
           <div class="phone-notch"></div>
           <div #scrollerEl class="phone-screen sr-scroll">
             @for (reel of reelData; track reel.id; let i = $index) {
-              <div class="reel-slide" (click)="doubleTap(i, $event)">
+              <div class="reel-slide" (click)="onSlideClick(i, $event)">
                 <video class="reel-video" [src]="reel.cover" muted loop playsinline preload="metadata"></video>
-                <div class="reel-pause-overlay"></div>
-                <div class="reel-mobile-controls">
-                  <button class="reel-play-btn" *ngIf="i === activeReel" (click)="$event.stopPropagation()" [attr.aria-label]="'Play/Pause video'">
-                    <span class="play-icon">▶</span>
+
+                <!-- Play/Pause overlay -->
+                <div class="reel-play-overlay" [class.reel-play-overlay--playing]="reelPlaying[i]">
+                  <button class="reel-big-play" (click)="$event.stopPropagation(); startReel(i)" aria-label="Play">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
                   </button>
+                  <span class="reel-play-label">Tap to play</span>
                 </div>
+
+                <!-- Pause flash indicator -->
+                <div class="reel-pause-flash" [class.reel-pause-flash--show]="!reelPlaying[i] && reelPlaying[i] !== undefined">
+                  <svg width="38" height="38" viewBox="0 0 24 24" fill="white"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                </div>
+
                 <div class="reel-grad-top"></div>
                 <div class="reel-grad-bot"></div>
 
@@ -296,6 +296,7 @@ to create user-centered, conversion-focused interfaces using Figma and interacti
           </div>
         </div>
       </div>
+
     </div>
   </section>
 
@@ -455,7 +456,7 @@ to create user-centered, conversion-focused interfaces using Figma and interacti
     <div class="contact-inner">
       <div data-reveal class="contact-cta">
         <div class="avail-inline">
-          <span class="avail-dot"></span>Available for work — 2026
+          <span class="avail-dot"></span>Available for work
         </div>
         <h2 class="contact-heading">Let's create<br>something <span class="accent">loud.</span></h2>
         <div class="contact-btns">
