@@ -91,18 +91,21 @@ export class App implements OnInit, OnDestroy {
   private _audio?: HTMLAudioElement;
 
   readonly reelData: Reel[] = [
-    { id: 'reel-1', cover: 'uploads/one.mp4', caption: "Valentine's day prototype", music: 'Original Audio', baseLikes: 7843, comments: '214' },
-    { id: 'reel-2', cover: 'uploads/two.mp4', caption: 'Tether tools cable ad', music: 'Original Audio', baseLikes: 15320, comments: '489' },
-    { id: 'reel-3', cover: 'uploads/three.mp4', caption: 'Kohler shower Ad', music: 'Original Audio', baseLikes: 3671, comments: '77' },
-    { id: 'reel-4', cover: 'uploads/four.mp4', caption: 'Jaguar Automation Systems', music: 'Original Audio', baseLikes: 29450, comments: '832' },
-    { id: 'reel-5', cover: 'uploads/five.mp4', caption: 'GRT Jewellers Ad', music: 'Original Audio', baseLikes: 11280, comments: '305' },
-    { id: 'reel-6', cover: 'uploads/six.mp4', caption: 'Asta Ad', music: 'Original Audio', baseLikes: 52190, comments: '1673' },
-    { id: 'reel-7', cover: 'uploads/seven.mp4', caption: 'Ibaco Ad', music: 'Original Audio', baseLikes: 4920, comments: '136' },
-    { id: 'reel-8', cover: 'uploads/eight.mp4', caption: 'GRT Gemstones Ad', music: 'Original Audio', baseLikes: 18760, comments: '624' },
-    { id: 'reel-9', cover: 'uploads/nine.mp4', caption: 'XTrac Ad', music: 'Original Audio', baseLikes: 12760, comments: '987' },
-    { id: 'reel-10', cover: 'uploads/ten.mp4', caption: 'Bajaj SIP Ad', music: 'Original Audio', baseLikes: 1760, comments: '32' },
-    { id: 'reel-11', cover: 'uploads/eleven.mp4', caption: 'Unfinished Melodies Band Promo', music: 'Original Audio', baseLikes: 320, comments: '256' },
-    { id: 'reel-12', cover: 'uploads/twelve.mp4', caption: 'GRT Jewellers Ad', music: 'Original Audio', baseLikes: 100760, comments: '2390' },
+    { id: 'reel-1', cover: 'uploads/moorthy.mp4', caption: "Jailer 2 promo for Amazon Prime", music: 'Original Audio', baseLikes: 12345, comments: '214' },
+    { id: 'reel-2', cover: 'uploads/creative.mp4', caption: "My personal portfolio", music: 'Original Audio', baseLikes: 6779, comments: '122' },
+    { id: 'reel-3', cover: 'uploads/sunday.mp4', caption: "A Fun vlog edit", music: 'Original Audio', baseLikes: 3213, comments: '321' },
+    { id: 'reel-4', cover: 'uploads/one.mp4', caption: "Valentine's day prototype", music: 'Original Audio', baseLikes: 7843, comments: '214' },
+    { id: 'reel-5', cover: 'uploads/two.mp4', caption: 'Tether tools cable ad', music: 'Original Audio', baseLikes: 15320, comments: '489' },
+    { id: 'reel-6', cover: 'uploads/three.mp4', caption: 'Kohler shower Ad', music: 'Original Audio', baseLikes: 3671, comments: '77' },
+    { id: 'reel-7', cover: 'uploads/four.mp4', caption: 'Jaguar Automation Systems', music: 'Original Audio', baseLikes: 29450, comments: '832' },
+    { id: 'reel-8', cover: 'uploads/five.mp4', caption: 'GRT Jewellers Ad', music: 'Original Audio', baseLikes: 11280, comments: '305' },
+    { id: 'reel-9', cover: 'uploads/six.mp4', caption: 'Asta Ad', music: 'Original Audio', baseLikes: 52190, comments: '1673' },
+    { id: 'reel-10', cover: 'uploads/seven.mp4', caption: 'Ibaco Ad', music: 'Original Audio', baseLikes: 4920, comments: '136' },
+    { id: 'reel-11', cover: 'uploads/eight.mp4', caption: 'GRT Gemstones Ad', music: 'Original Audio', baseLikes: 18760, comments: '624' },
+    { id: 'reel-12', cover: 'uploads/nine.mp4', caption: 'XTrac Ad', music: 'Original Audio', baseLikes: 12760, comments: '987' },
+    { id: 'reel-13', cover: 'uploads/ten.mp4', caption: 'Bajaj SIP Ad', music: 'Original Audio', baseLikes: 1760, comments: '32' },
+    { id: 'reel-14', cover: 'uploads/eleven.mp4', caption: 'Unfinished Melodies Band Promo', music: 'Original Audio', baseLikes: 320, comments: '256' },
+    { id: 'reel-15', cover: 'uploads/twelve.mp4', caption: 'GRT Jewellers Ad', music: 'Original Audio', baseLikes: 100760, comments: '2390' },
   ];
 
   readonly galleryItems: GalleryItem[] = [
@@ -128,7 +131,19 @@ export class App implements OnInit, OnDestroy {
 
   readonly experience: ExperienceItem[] = [
     {
-      period: 'Mar 2026 — Present',
+      period: 'Oct 2026 — Present',
+      current: true,
+      role: 'Video Editor',
+      company: 'Driodawn',
+      desc: [
+        'Video Editing',
+        'Motion Graphics',
+        'AI-Powered Image Editing',
+        'Davinci Resolve'
+      ],
+    },
+    {
+      period: 'Mar 2026 — July 2026',
       current: true,
       role: 'Video Editor - Motion Graphic Designer',
       company: 'Social Beat',
