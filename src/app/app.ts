@@ -134,7 +134,7 @@ export class App implements OnInit, OnDestroy {
       period: 'Oct 2026 — Present',
       current: true,
       role: 'Video Editor',
-      company: 'Driodawn',
+      company: 'Triodawn',
       desc: [
         'Video Editing',
         'Motion Graphics',
@@ -144,7 +144,7 @@ export class App implements OnInit, OnDestroy {
     },
     {
       period: 'Mar 2026 — July 2026',
-      current: true,
+      current: false,
       role: 'Video Editor - Motion Graphic Designer',
       company: 'Social Beat',
       desc: [
